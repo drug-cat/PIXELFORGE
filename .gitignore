@@ -1,0 +1,7 @@
+build/
+dist/
+*.o
+*.exe
+*.out
+.DS_Store
+Thumbs.db

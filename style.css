@@ -1,0 +1,521 @@
+
+* {
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+body {
+    margin: 0;
+    background: #808080;
+    font: 12px Tahoma, Arial, sans-serif;
+    color: #111;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: white #555 #555 white;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+button:active, button.active {
+    border-color: #555 white white #555;
+    background: #aaa;
+}
+
+#app {
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid white;
+}
+
+.titlebar {
+    height: 26px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 3px 6px;
+    gap: 7px;
+    font-weight: bold;
+}
+
+.app-icon {
+    background: silver;
+    color: navy;
+    padding: 3px;
+}
+
+.window-controls {
+    margin-left: auto;
+    display: flex;
+    gap: 3px;
+}
+
+.window-controls button {
+    width: 20px;
+    height: 19px;
+    padding: 0;
+}
+
+.menubar, .toolbar, .tool-options {
+    background: silver;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 7px;
+    flex-shrink: 0;
+}
+
+.menubar {
+    border-bottom: 1px solid #777;
+}
+
+.menubar button {
+    border: 0;
+    background: transparent;
+}
+
+.menubar button:hover {
+    background: navy;
+    color: white;
+}
+
+.toolbar {
+    min-height: 39px;
+    border-bottom: 1px solid #777;
+}
+
+.tool-options {
+    height: 35px;
+    border-bottom: 2px solid #888;
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+.separator {
+    height: 25px;
+    border-left: 1px solid #777;
+    border-right: 1px solid white;
+    margin: 0 4px;
+}
+
+.workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 42px 190px minmax(200px, 1fr) 205px;
+}
+
+.tools, .panel {
+    background: silver;
+    min-width: 0;
+    overflow: auto;
+}
+
+.tools {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-right: 2px solid #555;
+}
+
+.tools button {
+    width: 32px;
+    height: 30px;
+    padding: 1px;
+    font-size: 17px;
+}
+
+.tools hr {
+    width: 28px;
+    border: 0;
+    border-top: 1px solid #777;
+    border-bottom: 1px solid white;
+}
+
+.left-panel {
+    border-right: 2px solid #555;
+}
+
+.panel-title {
+    height: 25px;
+    padding: 6px;
+    font-weight: bold;
+    border-bottom: 1px solid #777;
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    padding: 7px;
+}
+
+.swatch {
+    height: 20px;
+    min-width: 0;
+    padding: 0;
+}
+
+.color-selector {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.spectrum {
+    height: 120px;
+    background:
+        linear-gradient(to top, black, transparent),
+        linear-gradient(to right, white, transparent),
+        #244ed1;
+    border: 2px inset #ddd;
+    position: relative;
+}
+
+.picker-dot {
+    position: absolute;
+    left: 70%;
+    top: 30%;
+    width: 9px;
+    height: 9px;
+    border: 1px solid white;
+    outline: 1px solid black;
+}
+
+.hue {
+    height: 14px;
+    background: linear-gradient(
+        90deg, red, yellow, lime, cyan, blue, magenta, red
+    );
+    border: 2px inset #ddd;
+}
+
+.hex-input {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hex-input input {
+    width: 100%;
+    min-width: 0;
+}
+
+#colorPreview {
+    width: 30px;
+    height: 24px;
+    background: #2649a1;
+    border: 2px inset #ddd;
+}
+
+.rgb {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.rgb label {
+    display: grid;
+    grid-template-columns: 15px 1fr;
+    align-items: center;
+}
+
+.rgb input {
+    width: 100%;
+}
+
+.canvas-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #808080;
+}
+
+.canvas-header {
+    height: 27px;
+    flex-shrink: 0;
+    background: silver;
+    padding: 5px 8px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #555;
+}
+
+.canvas-area {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #777;
+    background-image:
+        linear-gradient(45deg, #858585 25%, transparent 25%),
+        linear-gradient(-45deg, #858585 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #858585 75%),
+        linear-gradient(-45deg, transparent 75%, #858585 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+#canvas {
+    width: min(78%, 62vh);
+    aspect-ratio: 1;
+    height: auto;
+    image-rendering: pixelated;
+    border: 2px solid #333;
+    box-shadow: 2px 2px #aaa;
+    touch-action: none;
+    cursor: crosshair;
+    background-image:
+        linear-gradient(to right, #0003 1px, transparent 1px),
+        linear-gradient(to bottom, #0003 1px, transparent 1px);
+    background-size: calc(100% / 128) calc(100% / 128);
+}
+
+#coordinates {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: silver;
+    padding: 5px;
+    border: 2px solid;
+    border-color: white #555 #555 white;
+    font-size: 10px;
+}
+
+.right-panel {
+    border-left: 2px solid #555;
+    display: flex;
+    flex-direction: column;
+}
+
+.tabs {
+    display: flex;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 5px 2px;
+}
+
+.layers {
+    flex: 1;
+    min-height: 90px;
+    overflow: auto;
+}
+
+.layer {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px;
+    border-bottom: 1px solid #aaa;
+    cursor: pointer;
+}
+
+.layer.active {
+    background: navy;
+    color: white;
+}
+
+.layer-actions {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border-top: 1px solid white;
+}
+
+.layer-actions button {
+    flex: 1;
+    padding: 4px 2px;
+}
+
+.properties {
+    padding: 8px;
+    border-top: 2px solid #777;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.properties label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.properties input, .properties select {
+    width: 85px;
+}
+
+.timeline {
+    height: 190px;
+    flex-shrink: 0;
+    background: silver;
+    border-top: 2px solid white;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-header {
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    border-bottom: 1px solid #777;
+}
+
+.timeline-header span {
+    margin-left: auto;
+}
+
+.timeline-body {
+    flex: 1;
+    overflow: auto;
+}
+
+.frame-header, .frame-row {
+    display: grid;
+    grid-template-columns: 170px repeat(24, 24px);
+}
+
+.frame-header {
+    position: sticky;
+    top: 0;
+    background: silver;
+    height: 24px;
+}
+
+.frame-header span {
+    text-align: center;
+    border-right: 1px solid #999;
+    padding: 4px;
+}
+
+.frame-row {
+    height: 27px;
+    border-bottom: 1px solid #aaa;
+}
+
+.frame-name {
+    padding: 6px;
+    border-right: 2px solid #777;
+}
+
+.frame-cell {
+    border-right: 1px solid #aaa;
+    cursor: pointer;
+}
+
+.frame-cell.key {
+    background: #888;
+}
+
+.frame-cell.selected {
+    background: #000080;
+}
+
+.statusbar {
+    height: 26px;
+    flex-shrink: 0;
+    background: silver;
+    border-top: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    font-size: 10px;
+}
+
+.statusbox {
+    border: 1px inset #ddd;
+    padding: 3px 8px;
+}
+
+.dialog-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #0006;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.dialog {
+    width: 320px;
+    background: silver;
+    border: 2px solid;
+    border-color: white #333 #333 white;
+    padding: 4px;
+}
+
+.dialog-title {
+    background: navy;
+    color: white;
+    padding: 5px;
+    font-weight: bold;
+}
+
+.dialog-content {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+}
+
+.dialog-icon {
+    font-size: 25px;
+}
+
+.progress {
+    height: 16px;
+    background: white;
+    border: 2px inset #ddd;
+    margin: 5px 10px 12px;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: repeating-linear-gradient(
+        90deg, navy 0 12px, white 12px 14px
+    );
+}
+
+.dialog > button {
+    float: right;
+    margin: 5px;
+}
+
+@media(max-width: 800px) {
+    .workspace {
+        grid-template-columns: 38px 125px minmax(180px, 1fr);
+    }
+
+    .right-panel {
+        display: none;
+    }
+
+    .timeline {
+        height: 150px;
+    }
+}

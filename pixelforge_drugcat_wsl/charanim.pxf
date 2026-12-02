@@ -1,0 +1,10 @@
+{
+  "magic": "PXF2",
+  "version": "2.0.0",
+  "author": "DRUG_CAT",
+  "name": "charanim.pxf",
+  "savePath": "./charanim.pxf",
+  "width": 32,
+  "height": 32,
+  "fps": 10
+}

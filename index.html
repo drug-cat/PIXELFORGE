@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXELFORGE - Pixel Art Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+    <header class="titlebar">
+        <span class="app-icon">PF</span>
+        <span>PIXELFORGE — Pixel Art & Animation Studio</span>
+        <div class="window-controls">
+            <button>_</button>
+            <button>□</button>
+            <button>×</button>
+        </div>
+    </header>
+
+    <nav class="menubar">
+        <button>File</button>
+        <button>Edit</button>
+        <button>Sprite</button>
+        <button>Layer</button>
+        <button>Frame</button>
+        <button>Select</button>
+        <button>View</button>
+        <button>Help</button>
+    </nav>
+
+    <div class="toolbar">
+        <button>▧</button>
+        <button id="open">📂</button>
+        <button id="save">▣</button>
+        <button>⇩</button>
+        <span class="separator"></span>
+        <button id="undo">↶</button>
+        <button id="redo">↷</button>
+        <span class="separator"></span>
+        <button>▦</button>
+        <button>▤</button>
+        <button>◉</button>
+        <span class="separator"></span>
+        <button id="task">Run Task…</button>
+        <button id="gridToggle" class="active">Pixel Grid</button>
+    </div>
+
+    <div class="tool-options">
+        <b id="toolName">Pencil</b>
+        <span class="separator"></span>
+        <label>Size <input id="brushSize" type="number" value="1" min="1" max="32"></label>
+        <label>Opacity <input id="opacity" type="range" min="1" max="100" value="100"></label>
+        <span id="opacityValue">100%</span>
+        <span class="separator"></span>
+        <label><input id="pixelGrid" type="checkbox" checked> Show pixel borders</label>
+    </div>
+
+    <main class="workspace">
+
+        <aside class="tools" id="tools">
+            <button class="active" data-tool="Pencil">✎</button>
+            <button data-tool="Eraser">▱</button>
+            <button data-tool="Picker">⌁</button>
+            <button data-tool="Fill">▨</button>
+            <hr>
+            <button data-tool="Line">／</button>
+            <button data-tool="Rectangle">▭</button>
+            <button data-tool="Ellipse">◯</button>
+            <hr>
+            <button data-tool="Move">✥</button>
+            <button data-tool="Hand">✋</button>
+            <button data-tool="Zoom">⌕</button>
+            <hr>
+            <button id="swapColors">⇄</button>
+            <button id="defaultColors">◐</button>
+        </aside>
+
+        <aside class="left-panel panel">
+            <div class="panel-title">Color Palette</div>
+            <div id="palette" class="palette"></div>
+
+            <div class="color-selector">
+                <b>Color Selector</b>
+                <div class="spectrum">
+                    <div class="picker-dot"></div>
+                </div>
+                <div class="hue"></div>
+
+                <div class="hex-input">
+                    <span>#</span>
+                    <input id="hex" value="2649a1" maxlength="6">
+                    <div id="colorPreview"></div>
+                </div>
+
+                <div class="rgb">
+                    <label>R <input type="range" id="red" min="0" max="255" value="38"></label>
+                    <label>G <input type="range" id="green" min="0" max="255" value="73"></label>
+                    <label>B <input type="range" id="blue" min="0" max="255" value="161"></label>
+                    <label>A <input type="range" id="alpha" min="0" max="255" value="255"></label>
+                </div>
+            </div>
+        </aside>
+
+        <section class="canvas-panel">
+            <div class="canvas-header">
+                <b>charanim.pxf</b>
+                <span>128 × 128 px</span>
+                <span id="zoomLabel">400%</span>
+            </div>
+
+            <div class="canvas-area">
+                <canvas id="canvas" width="128" height="128"></canvas>
+                <div id="coordinates">X: 0 Y: 0 RGBA</div>
+
+                <div id="taskDialog" class="dialog-overlay">
+                    <div class="dialog">
+                        <div class="dialog-title">PIXELFORGE — Processing Task</div>
+                        <div class="dialog-content">
+                            <span class="dialog-icon">▣</span>
+                            <div>
+                                <b>Preparing workspace...</b>
+                                <p>Please wait...</p>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <div id="progressBar"></div>
+                        </div>
+                        <button id="closeDialog">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="right-panel panel">
+            <div class="tabs">
+                <button class="active">Layers</button>
+                <button>Frames</button>
+                <button>Info</button>
+            </div>
+
+            <div class="panel-title">Layer Properties</div>
+            <div id="layers" class="layers"></div>
+
+            <div class="layer-actions">
+                <button id="addLayer">＋ New</button>
+                <button id="duplicateLayer">▣ Copy</button>
+                <button id="deleteLayer">× Delete</button>
+            </div>
+
+            <div class="properties">
+                <b>Selected Layer</b>
+                <label>Name <input id="layerName" value="Layer 1"></label>
+                <label>Opacity <input type="number" value="100"></label>
+                <label>Blend mode
+                    <select>
+                        <option>Normal</option>
+                        <option>Multiply</option>
+                        <option>Screen</option>
+                        <option>Add</option>
+                    </select>
+                </label>
+            </div>
+        </aside>
+
+    </main>
+
+    <section class="timeline">
+        <div class="timeline-header">
+            <b>Timeline</b>
+            <button id="play">▶</button>
+            <button>■</button>
+            <button id="addFrame">＋ Frame</button>
+            <button id="deleteFrame">－ Frame</button>
+            <span>FPS <input type="number" value="12"></span>
+        </div>
+
+        <div class="timeline-body">
+            <div id="frameHeader" class="frame-header"></div>
+            <div id="frameRows"></div>
+        </div>
+    </section>
+
+    <footer class="statusbar">
+        <span id="status">Ready</span>
+        <span>128 × 128</span>
+        <span id="zoomStatus">400%</span>
+        <span class="statusbox">RGBA</span>
+    </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
+

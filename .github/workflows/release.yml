@@ -1,0 +1,51 @@
+name: Build Portable Releases (Linux & Windows)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  linux-portable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2 & Compiler
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake pkg-config libsdl2-dev
+      - name: Package Linux x86_64 Portable Release
+        run: |
+          chmod +x build_portable_releases.sh
+          ./build_portable_releases.sh
+      - name: Upload Linux Portable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelForge-Linux-x86_64-Portable
+          path: dist/PixelForge-*-Linux-x86_64-Portable.tar.gz
+
+  windows-portable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2 via MSYS2 MinGW64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL2 zip
+      - name: Compile Windows x64 Portable Release
+        shell: msys2 {0}
+        run: |
+          mkdir -p dist/PixelForge-v3.0.0-Windows-x64-Portable/projects
+          mkdir -p dist/PixelForge-v3.0.0-Windows-x64-Portable/exports
+          g++ -std=c++17 -O3 src/main.cpp -o dist/PixelForge-v3.0.0-Windows-x64-Portable/PixelForge.exe -lmingw32 -lSDL2main -lSDL2 -mwindows
+          cp /mingw64/bin/SDL2.dll dist/PixelForge-v3.0.0-Windows-x64-Portable/
+          cp /mingw64/bin/libstdc++-6.dll dist/PixelForge-v3.0.0-Windows-x64-Portable/ || true
+          cp /mingw64/bin/libgcc_s_seh-1.dll dist/PixelForge-v3.0.0-Windows-x64-Portable/ || true
+          cp /mingw64/bin/libwinpthread-1.dll dist/PixelForge-v3.0.0-Windows-x64-Portable/ || true
+          cp README.md RELEASE_NOTES.md dist/PixelForge-v3.0.0-Windows-x64-Portable/ || true
+          cd dist && zip -r PixelForge-v3.0.0-Windows-x64-Portable.zip PixelForge-v3.0.0-Windows-x64-Portable
+      - name: Upload Windows Portable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelForge-Windows-x64-Portable
+          path: dist/PixelForge-v3.0.0-Windows-x64-Portable.zip
